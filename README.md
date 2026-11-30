@@ -16,6 +16,55 @@ divergence shard-store timeout term-value
   right (examples/run-b.tape) timeout = 45
 ```
 
+## Run it
+
+Clone the repository, build it, and stage one recorded divergence across two authors' branch states. The top of this page shows the detector's half. This is the reconcile half, reading the record the detector prints.
+
+```sh
+git clone https://github.com/david-engelmann/forkdrift.git
+cd forkdrift
+cargo build --quiet
+./target/debug/forkdrift reconcile stage examples/branch-a.state examples/branch-b.state examples/reconcile-divergences.txt
+```
+
+```text
+interface shard-store
+authors engineer-a engineer-b
+clean: replicas, timeout
+conflicting: store
+one-sided: cache-ttl (left only)
+missing: none
+```
+
+Both branches agree on replicas and timeout, they disagree on the result type of store, and only engineer-a's branch sets cache-ttl.
+
+## Scope and boundaries
+
+| forkdrift does | forkdrift does not |
+|---|---|
+| Compare two recorded artifacts of one interface and quote both lines of every divergence | Watch, run, or query a live system |
+| Compare values by numeric worth when both sides read as numbers, and ignore statement order | Treat a renamed or revalued label as a divergence |
+| Sweep one baseline against several artifacts and attribute each divergence to its pair | Compare the other artifacts of a sweep with each other |
+| Stage a divergence record across two recorded branch states, and hand back one sized task per divergence | Detect divergences in reconcile, or check a record against the branch states |
+| Refuse a malformed or unreadable file, or two different interfaces, with one error line and exit status 2 | Edit a run, a branch, or a definition to settle a divergence |
+
+## Related repos
+
+These tools sit beside forkdrift in the same fleet operations group. Each one reads recorded files and works on its own.
+
+- [thirdshift](https://github.com/david-engelmann/thirdshift) runs a stocked backlog of agent tasks through a usage window and writes a morning brief of the run.
+- [cuesheet](https://github.com/david-engelmann/cuesheet) lists the actions available to an agent at one decision point, in context, and never executes one.
+- [odradek](https://github.com/david-engelmann/odradek) reads a recorded cluster snapshot, sorts its entries into proven zombies and suspects with the evidence for each, and plans a quarantine for a proven zombie.
+- [muda](https://github.com/david-engelmann/muda) charges reverted diffs, redone tasks, and fix-forwards to the instruction that caused them.
+- [paceghost](https://github.com/david-engelmann/paceghost) reads recorded task runs and field days and prints reports over them.
+- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task and decides the winner from the recorded results.
+
+## Docs
+
+- [How forkdrift works](docs/README.md) covers the artifact, divergence record and branch state formats, the four divergence kinds, compare, sweep and reconcile, and the exit codes.
+- [examples/](examples/README.md) lists every committed input and the output each command prints for it.
+- [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
 ## Install
 
 Forkdrift is a Rust crate that builds from source with cargo.
