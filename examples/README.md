@@ -1,6 +1,6 @@
 # Examples
 
-Every file here is synthetic and written for this repo. The output files are what the commands print for the inputs beside them, and the test suite checks that they still match.
+Every file here is synthetic and written for this repo. The output files are what the commands in the Outputs table print for the inputs beside them.
 
 ## Artifacts
 

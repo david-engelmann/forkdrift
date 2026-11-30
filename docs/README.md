@@ -58,7 +58,7 @@ divergence shard-store store presence
 
 ## Reconcile
 
-The reconcile subcommand reads the records compare prints and two recorded branch states, and does the session work over them. It detects nothing on its own and never checks a record against the branch states.
+The reconcile subcommand reads the records compare prints and two recorded branch states, and does the session work over them. It detects nothing on its own, never verifies a record against the branch states, and never re-derives a divergence the record does not carry. It does hold a record to its own shape, so a record whose blocks name different sources in their rows is refused.
 
 ### Divergence records
 
