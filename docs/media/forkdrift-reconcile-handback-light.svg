@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-label="forkdrift reconcile handback of two recorded branch states">
+<title>forkdrift reconcile handback of two recorded branch states</title>
+<rect width="880" height="224" rx="8" fill="#f7f5f1" stroke="#cfc8bc" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#e6e2da"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#1a6b32">$ ./target/debug/forkdrift reconcile handback examples/branch-a.state examples/branch-b.state examples/reconcile-divergences.txt</tspan>
+<tspan x="16" y="52" fill="#1b1b1b">task shard-store store</tspan>
+<tspan x="16" y="72" fill="#1b1b1b">authors engineer-a engineer-b</tspan>
+<tspan x="16" y="92" fill="#1b1b1b">kind result-type</tspan>
+<tspan x="16" y="112" fill="#1b1b1b">  left (examples/branch-a.state) operation store = ack</tspan>
+<tspan x="16" y="132" fill="#1b1b1b">  right (examples/branch-b.state) operation store = receipt</tspan>
+<tspan x="16" y="152" fill="#1b1b1b">size large score 7</tspan>
+<tspan x="16" y="172" fill="#1b1b1b">factors definitions 2, result-type yes, breaking yes</tspan>
+<tspan x="16" y="192" fill="#1b1b1b">staging clean 2, conflicting 1, one-sided 1, missing 0</tspan>
+</text>
+</svg>
