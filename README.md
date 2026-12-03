@@ -44,6 +44,29 @@ Both branches agree on replicas and timeout, they disagree on the result type of
     <img alt="forkdrift reconcile stage of two recorded branch states, captured from the command above" src="docs/media/forkdrift-reconcile-stage-light.svg" width="880">
 </picture>
 
+The same pair, handed back as one sized task, is the output below.
+
+```sh
+./target/debug/forkdrift reconcile handback examples/branch-a.state examples/branch-b.state examples/reconcile-divergences.txt
+```
+
+```text
+task shard-store store
+authors engineer-a engineer-b
+kind result-type
+  left (examples/branch-a.state) operation store = ack
+  right (examples/branch-b.state) operation store = receipt
+size large score 7
+factors definitions 2, result-type yes, breaking yes
+staging clean 2, conflicting 1, one-sided 1, missing 0
+```
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/forkdrift-reconcile-handback-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/forkdrift-reconcile-handback-light.svg">
+    <img alt="forkdrift reconcile handback of two recorded branch states, captured from the command above" src="docs/media/forkdrift-reconcile-handback-light.svg" width="880">
+</picture>
+
 ## Scope and boundaries
 
 | forkdrift does | forkdrift does not |
@@ -68,7 +91,7 @@ These tools sit beside forkdrift in the same fleet operations group. Each one re
 ## Docs
 
 - [How forkdrift works](docs/README.md) covers the artifact, divergence record and branch state formats, the four divergence kinds, compare, sweep and reconcile, and the exit codes.
-- [docs/media/](docs/media/forkdrift-reconcile-stage-light.svg) holds a captured run of the reconcile stage command shown above.
+- [docs/media/](docs/media/forkdrift-reconcile-stage-light.svg) holds captured runs of the reconcile stage and [handback](docs/media/forkdrift-reconcile-handback-light.svg) commands shown above.
 - [examples/](examples/README.md) lists every committed input and the output each command prints for it.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 

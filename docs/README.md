@@ -106,6 +106,12 @@ factors definitions 2, result-type yes, breaking yes
 staging clean 2, conflicting 1, one-sided 1, missing 0
 ```
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/forkdrift-reconcile-handback-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/forkdrift-reconcile-handback-light.svg">
+    <img alt="forkdrift reconcile handback of two recorded branch states" src="media/forkdrift-reconcile-handback-light.svg" width="880">
+</picture>
+
 Both record and branch state formats stand at version 1 in the contract, and any change to either grammar raises its version.
 
 ## Exit codes

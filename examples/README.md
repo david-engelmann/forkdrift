@@ -34,6 +34,8 @@ Every file here is synthetic and written for this repo. The output files are wha
 | [presence-handback.txt](presence-handback.txt) | `./target/debug/forkdrift reconcile handback examples/presence-branch-a.state examples/presence-branch-b.state examples/reconcile-presence-divergences.txt` |
 | [bundle-handback.txt](bundle-handback.txt) | `./target/debug/forkdrift reconcile handback examples/presence-branch-a.state examples/presence-branch-b.state examples/bundle-divergences-a.txt examples/bundle-divergences-b.txt` |
 
+The README first-run also runs `./target/debug/forkdrift reconcile stage examples/branch-a.state examples/branch-b.state examples/reconcile-divergences.txt`. That report is shown there and is not stored as a committed output file in this directory.
+
 Run them from the repository root after `cargo build`. To check one against its committed output, compare the two.
 
 ```sh
