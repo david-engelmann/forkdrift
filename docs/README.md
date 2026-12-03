@@ -82,6 +82,14 @@ breaking store
 
 `forkdrift reconcile stage <left> <right> <record>` reads two branch states and one record and prints the cross-apply report. Every name the report covers is staged as clean, conflicting, one-sided, or missing across the two states.
 
+The first-run command in the README is also captured here.
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/forkdrift-reconcile-stage-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/forkdrift-reconcile-stage-light.svg">
+    <img alt="forkdrift reconcile stage of two recorded branch states" src="media/forkdrift-reconcile-stage-light.svg" width="880">
+</picture>
+
 ### handback
 
 `forkdrift reconcile handback <left> <right> <record>...` reads two branch states and a bundle of one or more records and prints one sized task per divergence in the bundle. A task names the authors and the kind, quotes the two lines from the record, and carries a size, a score, the factors behind the score, and the staging counts.

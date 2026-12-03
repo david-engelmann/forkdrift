@@ -38,6 +38,12 @@ missing: none
 
 Both branches agree on replicas and timeout, they disagree on the result type of store, and only engineer-a's branch sets cache-ttl.
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/forkdrift-reconcile-stage-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/forkdrift-reconcile-stage-light.svg">
+    <img alt="forkdrift reconcile stage of two recorded branch states, captured from the command above" src="docs/media/forkdrift-reconcile-stage-light.svg" width="880">
+</picture>
+
 ## Scope and boundaries
 
 | forkdrift does | forkdrift does not |
@@ -62,6 +68,7 @@ These tools sit beside forkdrift in the same fleet operations group. Each one re
 ## Docs
 
 - [How forkdrift works](docs/README.md) covers the artifact, divergence record and branch state formats, the four divergence kinds, compare, sweep and reconcile, and the exit codes.
+- [docs/media/](docs/media/forkdrift-reconcile-stage-light.svg) holds a captured run of the reconcile stage command shown above.
 - [examples/](examples/README.md) lists every committed input and the output each command prints for it.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 

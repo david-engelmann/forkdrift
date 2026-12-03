@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="184" viewBox="0 0 880 184" role="img" aria-label="forkdrift reconcile stage of two recorded branch states">
+<title>forkdrift reconcile stage of two recorded branch states</title>
+<rect width="880" height="184" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/forkdrift reconcile stage examples/branch-a.state examples/branch-b.state examples/reconcile-divergences.txt</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">interface shard-store</tspan>
+<tspan x="16" y="72" fill="#e8e8e8">authors engineer-a engineer-b</tspan>
+<tspan x="16" y="92" fill="#e8e8e8">clean: replicas, timeout</tspan>
+<tspan x="16" y="112" fill="#e8e8e8">conflicting: store</tspan>
+<tspan x="16" y="132" fill="#e8e8e8">one-sided: cache-ttl (left only)</tspan>
+<tspan x="16" y="152" fill="#e8e8e8">missing: none</tspan>
+</text>
+</svg>
